@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0a0a0a;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0a0a0a;
+      }
+      .main-vid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 1;
+      }
+      .broll-vid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 2;
+        opacity: 0;
+      }
+      #caption-scrim {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 1080px;
+        height: 680px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%);
+        z-index: 5;
+        pointer-events: none;
+      }
+      #captions-slot {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 10;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Root composition — data-start is intentionally omitted (entry point is always t=0).
+      Clips inside use their own data-start/duration/track-index.
+    -->
+    <div
+      id="root"
+      data-composition-id="journaling"
+      data-duration="69.08"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Main talking-head video (muted visual) — trim source at 1.4s -->
+      <video
+        id="main-video"
+        class="clip main-vid"
+        data-start="0"
+        data-duration="69.08"
+        data-track-index="0"
+        data-media-start="1.4"
+        src="media/main.mp4"
+        muted
+        playsinline
+      ></video>
+
+      <!-- B-roll 1 — comp time 3.34 → 9.10  (source 4.74 → 10.50) -->
+      <!-- narration: "Aujourd'hui, je suis dans ma deuxième séance de journaling…" -->
+      <video
+        id="broll-1"
+        class="clip broll-vid"
+        data-start="3.34"
+        data-duration="5.76"
+        data-track-index="1"
+        src="media/broll-1.mp4"
+        muted
+        playsinline
+      ></video>
+
+      <!-- B-roll 2 — comp time 16.42 → 20.08  (source 17.82 → 21.48) -->
+      <!-- narration: "mais c'est de la façon que je projette ce message-là." -->
+      <video
+        id="broll-2"
+        class="clip broll-vid"
+        data-start="16.42"
+        data-duration="3.66"
+        data-track-index="1"
+        src="media/broll-2.mp4"
+        muted
+        playsinline
+      ></video>
+
+      <!-- B-roll 3 — comp time 28.54 → 37.10  (source 29.94 → 38.50) -->
+      <!-- narration: "Pis ce principe-là… peu importe la façon que tu vas filmer cette vidéo-là," -->
+      <video
+        id="broll-3"
+        class="clip broll-vid"
+        data-start="28.54"
+        data-duration="8.56"
+        data-track-index="1"
+        src="media/broll-3.mp4"
+        muted
+        playsinline
+      ></video>
+
+      <!-- B-roll 4 — comp time 42.12 → 48.50  (source 43.52 → 49.90) -->
+      <!-- narration: "Mais aussi, le point important… ça va s'appliquer à n'importe quoi." -->
+      <video
+        id="broll-4"
+        class="clip broll-vid"
+        data-start="42.12"
+        data-duration="6.38"
+        data-track-index="1"
+        src="media/broll-4.mp4"
+        muted
+        playsinline
+      ></video>
+
+      <!-- Audio — same source file, carries the speech -->
+      <audio
+        id="main-audio"
+        class="clip"
+        data-start="0"
+        data-duration="69.08"
+        data-track-index="2"
+        data-media-start="1.4"
+        data-volume="1"
+        src="media/main.mp4"
+      ></audio>
+
+      <!-- Gradient scrim — keeps captions readable over any footage -->
+      <div id="caption-scrim"></div>
+
+      <!-- Captions sub-composition overlay -->
+      <div
+        id="captions-slot"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="69.08"
+        data-track-index="5"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // Opening cinematic: fade in + subtle push-in on main video
+      tl.from("#main-video", { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
+      tl.from("#main-video", { scale: 1.04, duration: 3.5, ease: "power1.out" }, 0);
+
+      // B-roll 1 crossfade  (comp 3.34 → 9.10)
+      tl.to("#broll-1", { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.34);
+      tl.to("#broll-1", { opacity: 0, duration: 0.3, ease: "power2.in" }, 8.80);
+      tl.set("#broll-1", { opacity: 0 }, 9.10);
+
+      // B-roll 2 crossfade  (comp 16.42 → 20.08)
+      tl.to("#broll-2", { opacity: 1, duration: 0.3, ease: "power2.out" }, 16.42);
+      tl.to("#broll-2", { opacity: 0, duration: 0.3, ease: "power2.in" }, 19.78);
+      tl.set("#broll-2", { opacity: 0 }, 20.08);
+
+      // B-roll 3 crossfade  (comp 28.54 → 37.10)
+      tl.to("#broll-3", { opacity: 1, duration: 0.3, ease: "power2.out" }, 28.54);
+      tl.to("#broll-3", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.80);
+      tl.set("#broll-3", { opacity: 0 }, 37.10);
+
+      // B-roll 4 crossfade  (comp 42.12 → 48.50)
+      tl.to("#broll-4", { opacity: 1, duration: 0.3, ease: "power2.out" }, 42.12);
+      tl.to("#broll-4", { opacity: 0, duration: 0.3, ease: "power2.in" }, 48.20);
+      tl.set("#broll-4", { opacity: 0 }, 48.50);
+
+      // Fade to black on final frame
+      tl.to("#root", { opacity: 0, duration: 0.5, ease: "power2.in" }, 68.58);
+
+      window.__timelines["journaling"] = tl;
+    </script>
+  </body>
+</html>
