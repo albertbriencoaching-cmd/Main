@@ -1,4 +1,4 @@
-<title>Le Même Lead, Deux Issues</title>
+<title>Alex en Action</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -6,7 +6,6 @@
 <style>
   :root{
     --bg: #0a0d13;
-    --bg-grid: #0d1119;
     --surface: #12161f;
     --surface-2: #171d29;
     --border: #242c3d;
@@ -14,15 +13,10 @@
     --text-mid: #9aa2b8;
     --text-dim: #5c6579;
 
-    --cold: #7783a0;
-    --cold-dim: #4b5468;
-    --cold-strong: #e2593b;
-    --cold-glow: rgba(226,89,59,.35);
-
     --warm: #2fd9a6;
-    --warm-strong: #22c497;
     --warm-glow: rgba(47,217,166,.35);
     --spark: #f3b23a;
+    --spark-glow: rgba(243,178,58,.3);
 
     --radius: 14px;
     --radius-sm: 9px;
@@ -37,8 +31,8 @@
   body{
     margin:0;
     background:
-      radial-gradient(1100px 520px at 12% -10%, rgba(47,217,166,.07), transparent 60%),
-      radial-gradient(900px 480px at 92% 8%, rgba(226,89,59,.06), transparent 55%),
+      radial-gradient(1100px 520px at 15% -10%, rgba(47,217,166,.08), transparent 60%),
+      radial-gradient(900px 480px at 90% 0%, rgba(243,178,58,.06), transparent 55%),
       var(--bg);
     color: var(--text);
     font-family: var(--font-body);
@@ -49,12 +43,11 @@
     *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   }
 
-  .wrap{ max-width: 1180px; margin: 0 auto; padding: 4.2rem 1.5rem 5rem; }
-
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 4.2rem 1.5rem 5rem; }
   a{ color: inherit; }
 
   /* ---------- HERO ---------- */
-  .hero{ text-align:center; max-width: 760px; margin: 0 auto 3.2rem; }
+  .hero{ text-align:center; max-width: 700px; margin: 0 auto 3rem; }
   .eyebrow{
     display:inline-flex; align-items:center; gap:.5rem;
     font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
@@ -65,13 +58,12 @@
 
   h1{
     font-family: var(--font-display); font-weight: 900; letter-spacing: -.02em;
-    font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.04; margin: 0 0 1.1rem;
+    font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; margin: 0 0 1.1rem;
     text-wrap: balance;
   }
   h1 em{ font-style: normal; color: var(--warm); }
-  h1 .strike{ color: var(--cold); text-decoration: line-through; text-decoration-color: var(--cold-strong); text-decoration-thickness: 3px; }
 
-  .hero p{ color: var(--text-mid); font-size: 1.05rem; line-height: 1.6; margin: 0 auto 2.1rem; max-width: 58ch; }
+  .hero p{ color: var(--text-mid); font-size: 1.05rem; line-height: 1.6; margin: 0 auto 2.1rem; max-width: 54ch; }
 
   .controls{ display:flex; align-items:center; justify-content:center; gap: 1rem; flex-wrap: wrap; }
   .btn{
@@ -85,85 +77,69 @@
   .btn--primary:hover{ box-shadow: 0 10px 30px -6px var(--warm-glow); }
   .btn--primary:disabled{ opacity:.55; cursor: default; box-shadow:none; }
   .btn--ghost{ background: var(--surface); border-color: var(--border); color: var(--text-mid); }
-  .btn--ghost:hover{ color: var(--text); border-color: var(--cold); }
-  .btn--accent{ background: var(--spark); color: #241400; box-shadow: 0 8px 24px -8px rgba(243,178,58,.35); }
+  .btn--ghost:hover{ color: var(--text); border-color: var(--warm); }
+  .btn--accent{ background: var(--spark); color: #241400; box-shadow: 0 8px 24px -8px var(--spark-glow); }
+  .btn--accent:hover{ box-shadow: 0 10px 30px -6px var(--spark-glow); }
 
   .status{ font-family: var(--font-mono); font-size: .78rem; color: var(--text-dim); letter-spacing: .04em; min-width: 8ch; }
 
-  /* ---------- PANELS ---------- */
-  .board{ display:grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 3rem; }
-  @media (max-width: 860px){ .board{ grid-template-columns: 1fr; } }
-
+  /* ---------- PANEL ---------- */
   .panel{
     background: linear-gradient(180deg, var(--surface), var(--surface-2));
     border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 1.4rem 1.4rem 1.2rem; position: relative; overflow: hidden;
+    padding: 1.6rem 1.7rem 1.4rem; position: relative; overflow: hidden;
   }
-  .panel::before{ content:""; position:absolute; inset: 0 0 auto 0; height: 3px; }
-  .panel--cold::before{ background: linear-gradient(90deg, var(--cold-strong), transparent); }
-  .panel--warm::before{ background: linear-gradient(90deg, var(--warm), transparent); }
+  .panel::before{ content:""; position:absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--warm), var(--spark), transparent); }
 
-  .panel__head{ display:flex; align-items: flex-start; gap: .85rem; margin-bottom: 1.3rem; }
-  .panel__id{
-    font-family: var(--font-mono); font-size: .72rem; color: var(--text-dim);
-    border: 1px solid var(--border); border-radius: 999px; padding: .2rem .55rem; margin-top: .2rem;
-  }
-  .panel__eyebrow{ margin:0; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
-  .panel--cold .panel__eyebrow{ color: var(--cold); }
-  .panel--warm .panel__eyebrow{ color: var(--warm); }
-  .panel__title{ margin: .15rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+  .panel__head{ display:flex; align-items: flex-start; gap: .85rem; margin-bottom: 1.4rem; }
+  .panel__eyebrow{ margin:0; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--warm); }
+  .panel__title{ margin: .15rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; }
   .panel__clock{
-    margin-left: auto; text-align: right; font-family: var(--font-mono);
-    font-size: 1.3rem; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+    margin-left: auto; text-align: right; font-family: var(--font-mono); color: var(--warm);
+    font-size: 1.4rem; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
   }
   .panel__clock small{ display:block; font-size: .6rem; color: var(--text-dim); letter-spacing: .1em; text-transform: uppercase; font-weight:600; margin-bottom:.15rem; }
-  .panel--cold .panel__clock{ color: var(--cold); }
-  .panel--warm .panel__clock{ color: var(--warm); }
 
-  .timeline{ position: relative; padding-left: 2.5rem; }
+  .timeline{ position: relative; padding-left: 2.6rem; }
   .timeline__rail{ position:absolute; left: 11px; top: 10px; bottom: 10px; width: 2px; background: var(--border); }
   .timeline__mover{
     position:absolute; left: 4px; top: 10px; width: 16px; height: 16px; border-radius: 50%;
     background: var(--text-dim); transition: top .55s cubic-bezier(.4,0,.2,1), background .3s ease, box-shadow .3s ease;
     z-index: 2;
   }
-  .panel--cold .timeline__mover.is-live{ background: var(--cold-strong); box-shadow: 0 0 0 5px var(--cold-glow); }
-  .panel--warm .timeline__mover.is-live{ background: var(--warm); box-shadow: 0 0 0 5px var(--warm-glow); }
+  .timeline__mover.is-live{ background: var(--warm); box-shadow: 0 0 0 5px var(--warm-glow); }
 
   .timeline__rows{ list-style: none; margin:0; padding:0; }
   .row{
-    position: relative; padding: .55rem 0 .55rem .55rem; margin-bottom: .15rem;
+    position: relative; padding: .6rem 0 .6rem .6rem; margin-bottom: .15rem;
     border-radius: var(--radius-sm); cursor: pointer; transition: background .2s ease;
   }
   .row:hover{ background: rgba(255,255,255,.03); }
   .row::before{
-    content:""; position:absolute; left: -2.06rem; top: 50%; transform: translateY(-50%);
+    content:""; position:absolute; left: -2.16rem; top: 50%; transform: translateY(-50%);
     width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border);
     transition: border-color .3s ease, background .3s ease;
   }
   .row.is-done::before{ background: var(--text-dim); border-color: var(--text-dim); }
-  .panel--cold .row.is-active::before{ border-color: var(--cold-strong); background: var(--cold-strong); }
-  .panel--warm .row.is-active::before{ border-color: var(--warm); background: var(--warm); }
+  .row.is-active::before{ border-color: var(--warm); background: var(--warm); }
 
-  .row__top{ display:flex; align-items:center; gap:.6rem; }
-  .row__icon{ width: 26px; height: 26px; flex: none; display:grid; place-items:center; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); transition: all .3s ease; }
-  .row__icon svg{ width: 15px; height: 15px; }
-  .panel--cold .row.is-active .row__icon, .panel--cold .row.is-done .row__icon{ color: var(--cold-strong); border-color: var(--cold-strong); }
-  .panel--warm .row.is-active .row__icon, .panel--warm .row.is-done .row__icon{ color: var(--warm); border-color: var(--warm); }
+  .row__top{ display:flex; align-items:center; gap:.65rem; }
+  .row__icon{ width: 28px; height: 28px; flex: none; display:grid; place-items:center; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); transition: all .3s ease; }
+  .row__icon svg{ width: 16px; height: 16px; }
+  .row.is-active .row__icon, .row.is-done .row__icon{ color: var(--warm); border-color: var(--warm); }
 
-  .row__label{ font-weight: 600; font-size: .93rem; color: var(--text-mid); transition: color .3s ease; }
+  .row__label{ font-weight: 600; font-size: .97rem; color: var(--text-mid); transition: color .3s ease; }
   .row.is-active .row__label, .row.is-done .row__label{ color: var(--text); }
-  .row__sub{ font-size: .78rem; color: var(--text-dim); margin: .1rem 0 0 2.15rem; }
+  .row__sub{ font-size: .8rem; color: var(--text-dim); margin: .1rem 0 0 2.3rem; }
 
   .row__pill{
     margin-left: auto; font-family: var(--font-mono); font-size: .68rem; padding: .18rem .5rem; border-radius: 999px;
     opacity: 0; transform: translateY(2px); transition: opacity .3s ease, transform .3s ease; white-space: nowrap;
+    color: var(--warm); background: rgba(47,217,166,.12);
   }
   .row.is-active .row__pill, .row.is-done .row__pill{ opacity: 1; transform: none; }
-  .panel--cold .row__pill{ color: var(--cold-strong); background: rgba(226,89,59,.12); }
-  .panel--warm .row__pill{ color: var(--warm); background: rgba(47,217,166,.12); }
 
-  .followups{ display:flex; gap:.5rem; margin: .9rem 0 0 2.15rem; flex-wrap: wrap; }
+  .followups{ display:flex; gap:.5rem; margin: .9rem 0 0 2.3rem; flex-wrap: wrap; }
   .followup{
     font-family: var(--font-mono); font-size: .68rem; padding: .3rem .6rem; border-radius: 8px;
     border: 1px solid var(--border); color: var(--text-dim); display:flex; align-items:center; gap:.35rem;
@@ -173,16 +149,13 @@
   .followup .dot{ width:5px; height:5px; border-radius:50%; background: currentColor; }
 
   .panel__result{
-    margin-top: 1.2rem; padding: .9rem 1rem; border-radius: var(--radius-sm);
+    margin-top: 1.3rem; padding: .9rem 1rem; border-radius: var(--radius-sm);
     display:flex; align-items:center; gap: .7rem; opacity: 0; transform: translateY(6px);
     transition: opacity .45s ease, transform .45s ease;
+    background: rgba(47,217,166,.08); border: 1px solid rgba(47,217,166,.3);
   }
   .panel__result.is-shown{ opacity: 1; transform: none; }
-  .panel--cold .panel__result{ background: rgba(226,89,59,.08); border: 1px solid rgba(226,89,59,.3); }
-  .panel--warm .panel__result{ background: rgba(47,217,166,.08); border: 1px solid rgba(47,217,166,.3); }
-  .panel__result-badge{ font-family: var(--font-display); font-weight: 900; font-size: .82rem; letter-spacing: .04em; padding: .3rem .6rem; border-radius: 6px; }
-  .panel--cold .panel__result-badge{ background: var(--cold-strong); color: #180a06; }
-  .panel--warm .panel__result-badge{ background: var(--warm); color: #06120e; }
+  .panel__result-badge{ font-family: var(--font-display); font-weight: 900; font-size: .82rem; letter-spacing: .04em; padding: .3rem .6rem; border-radius: 6px; background: var(--warm); color: #06120e; }
   .panel__result-text{ font-size: .84rem; color: var(--text-mid); line-height: 1.4; }
   .panel__result-text b{ color: var(--text); }
 
@@ -191,30 +164,43 @@
     font-size: .84rem; color: var(--text-mid); line-height: 1.55; min-height: 2.6em;
   }
 
-  /* ---------- STATS ---------- */
-  .stats-head{ margin: 4.2rem 0 1.4rem; text-align:center; }
-  .stats-head h2{ font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin: 0 0 .4rem; }
-  .stats-head p{ color: var(--text-dim); font-size: .85rem; margin:0; }
+  .kpis{ display:flex; gap: .6rem; margin-top: 1.3rem; flex-wrap: wrap; }
+  .kpi{ flex: 1; min-width: 140px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .7rem .8rem; }
+  .kpi__val{ font-family: var(--font-mono); font-size: 1.1rem; color: var(--warm); font-weight: 600; }
+  .kpi__label{ font-size: .7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; margin-top: .1rem; }
 
-  .stats{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  @media (max-width: 860px){ .stats{ grid-template-columns: repeat(2,1fr); } }
-  @media (max-width: 520px){ .stats{ grid-template-columns: 1fr; } }
+  /* ---------- LIVE DEMO ---------- */
+  .demo{
+    margin-top: 1.4rem; border-radius: var(--radius); border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--surface), var(--surface-2));
+    padding: 1.8rem; display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.8rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .demo::before{ content:""; position:absolute; inset: auto auto -40% -10%; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, var(--spark-glow), transparent 70%); }
+  @media (max-width: 720px){ .demo{ grid-template-columns: 1fr; } }
 
-  .stat{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.1rem 1.2rem; }
-  .stat h3{ margin: 0 0 .9rem; font-size: .82rem; font-weight: 600; color: var(--text-mid); }
-  .stat-row{ display:flex; align-items:center; justify-content: space-between; gap:.6rem; margin-bottom: .55rem; }
-  .stat-row:last-child{ margin-bottom:0; }
-  .stat-row__label{ font-size: .72rem; color: var(--text-dim); font-family: var(--font-mono); white-space:nowrap; }
-  .meter{ display:flex; gap: 3px; flex: 1; margin: 0 .55rem; }
-  .meter i{ flex:1; height: 7px; border-radius: 2px; background: var(--border); }
-  .meter i.on-cold{ background: var(--cold-strong); }
-  .meter i.on-warm{ background: var(--warm); }
-  .stat-row__val{ font-size: .72rem; color: var(--text-dim); width: 3.2rem; text-align:right; }
+  .demo__eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--spark); margin-bottom: .8rem; }
+  .demo__eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--spark); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+
+  .demo h2{ font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; margin: 0 0 .7rem; text-wrap: balance; }
+  .demo p{ color: var(--text-mid); font-size: .92rem; line-height: 1.6; margin: 0 0 1.3rem; max-width: 42ch; }
+  .demo__link{ font-family: var(--font-mono); font-size: .74rem; color: var(--text-dim); margin-top: .8rem; word-break: break-all; }
+
+  .phone{ background: var(--bg); border: 2px solid var(--border); border-radius: 26px; padding: 1.1rem 1rem 1rem; position: relative; z-index:1; }
+  .phone__head{ display:flex; flex-direction: column; align-items: center; gap: .35rem; margin-bottom: 1rem; }
+  .phone__avatar{ width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--warm), var(--spark)); display:grid; place-items:center; font-family: var(--font-display); font-weight: 800; font-size: .85rem; color: #06120e; }
+  .phone__name{ font-size: .8rem; font-weight: 600; color: var(--text); }
+  .phone__tag{ font-family: var(--font-mono); font-size: .6rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .07em; }
+  .bubble{ max-width: 82%; font-size: .8rem; line-height: 1.4; padding: .55rem .75rem; border-radius: 12px; margin-bottom: .5rem; }
+  .bubble--in{ background: var(--surface-2); border: 1px solid var(--border); color: var(--text-mid); border-bottom-left-radius: 3px; }
+  .bubble--out{ background: rgba(47,217,166,.12); border: 1px solid rgba(47,217,166,.3); color: var(--text); margin-left: auto; border-bottom-right-radius: 3px; }
+  .phone__input{ margin-top: .8rem; border: 1px solid var(--border); border-radius: 999px; padding: .5rem .9rem; font-family: var(--font-mono); font-size: .68rem; color: var(--text-dim); }
 
   /* ---------- CTA ---------- */
   .cta{
-    margin-top: 4rem; border-radius: var(--radius); border: 1px solid var(--border);
-    background: linear-gradient(120deg, rgba(47,217,166,.08), rgba(226,89,59,.05));
+    margin-top: 1.4rem; border-radius: var(--radius); border: 1px solid var(--border);
+    background: linear-gradient(120deg, rgba(47,217,166,.08), rgba(243,178,58,.05));
     padding: 2rem 2.1rem; display:flex; align-items:center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
   }
   .cta h2{ margin: 0 0 .4rem; font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; }
@@ -224,219 +210,117 @@
 <div class="wrap">
 
   <section class="hero">
-    <span class="eyebrow">Démo interactive · Agent IA de prise de rendez-vous</span>
-    <h1>Le même lead. <span class="strike">Perdu.</span> Ou <em>réservé.</em></h1>
-    <p>Ce qui arrive à un prospect aujourd'hui quand personne ne répond à temps — comparé à ce qui arrive avec un Agent IA qui répond, qualifie et réserve à votre place, en continu.</p>
+    <span class="eyebrow">Alex · Agent IA de prise de rendez-vous</span>
+    <h1>Un lead entre. <em>Alex le prend en charge en secondes.</em></h1>
+    <p>Voici exactement ce qui se passe dès qu'un prospect vous contacte — pris en charge, qualifié et réservé par votre Agent IA, sans intervention humaine.</p>
     <div class="controls">
-      <button class="btn btn--primary" data-role="play">▶ Lancer la comparaison</button>
+      <button class="btn btn--primary" data-role="play">▶ Lancer l'animation</button>
       <button class="btn btn--ghost" data-role="reset" style="display:none;">↻ Rejouer</button>
       <span class="status" data-role="status">Prêt à démarrer</span>
     </div>
   </section>
 
-  <div class="board">
+  <section class="panel" aria-label="Parcours du lead avec l'Agent IA">
+    <header class="panel__head">
+      <div>
+        <p class="panel__eyebrow">Automatisé 24/7</p>
+        <h2 class="panel__title">Le parcours du lead</h2>
+      </div>
+      <div class="panel__clock" data-role="clock"><small>Temps écoulé</small>0 s</div>
+    </header>
 
-    <!-- SEQUENCE 1 — COLD -->
-    <section class="panel panel--cold" aria-label="Séquence 1 — le parcours actuel">
-      <header class="panel__head">
-        <span class="panel__id">01</span>
-        <div>
-          <p class="panel__eyebrow">Sans système</p>
-          <h2 class="panel__title">Le parcours actuel</h2>
-        </div>
-        <div class="panel__clock" data-role="clock-cold"><small>Temps écoulé</small>0 min</div>
-      </header>
+    <div class="timeline">
+      <div class="timeline__rail"></div>
+      <div class="timeline__mover" data-role="mover"></div>
+      <ol class="timeline__rows" data-role="rows">
+        <li class="row" data-stage="0" data-desc="Un prospect remplit un formulaire, écrit en DM Instagram ou appelle. Le lead arrive directement dans le système.">
+          <div class="row__top">
+            <span class="row__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><path d="M2 21c0-4 3-6 7-6"/><path d="M18 8v6M15 11h6"/></svg>
+            </span>
+            <span class="row__label">Lead entrant</span>
+          </div>
+          <p class="row__sub">Formulaire, DM Instagram ou appel manqué</p>
+        </li>
+        <li class="row" data-stage="1" data-desc="Alex répond en moins de 30 secondes, par SMS ou Instagram, avec un ton naturel et humain — comme un vrai commercial.">
+          <div class="row__top">
+            <span class="row__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            </span>
+            <span class="row__label">Alex répond instantanément</span>
+            <span class="row__pill">&lt; 30 s</span>
+          </div>
+          <p class="row__sub">SMS ou Instagram, ton naturel</p>
+        </li>
+        <li class="row" data-stage="2" data-desc="Alex pose les bonnes questions pour qualifier le besoin, le budget et la disponibilité — comme le ferait un bon commercial.">
+          <div class="row__top">
+            <span class="row__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v11H8l-4 4V4z"/><circle cx="9" cy="9.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12.5" cy="9.5" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="9.5" r=".6" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="row__label">Qualification automatique</span>
+          </div>
+          <p class="row__sub">Besoin, budget, disponibilité</p>
+        </li>
+        <li class="row" data-stage="3" data-desc="Le rendez-vous est réservé directement dans le calendrier — sans qu'aucune personne de l'équipe n'intervienne.">
+          <div class="row__top">
+            <span class="row__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m8.5 15 2 2 4.5-4.5"/></svg>
+            </span>
+            <span class="row__label">RDV réservé au calendrier</span>
+          </div>
+          <p class="row__sub">Confirmé, sans intervention humaine</p>
+        </li>
+        <li class="row" data-stage="4" data-desc="Des rappels et relances automatiques réduisent les no-shows et réengagent les indécis — sans que vous ayez à y penser.">
+          <div class="row__top">
+            <span class="row__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>
+            </span>
+            <span class="row__label">Suivi automatique</span>
+          </div>
+          <p class="row__sub">Rappels &amp; relances programmés</p>
+          <div class="followups" data-role="followups">
+            <span class="followup" data-role="fu-1"><span class="dot"></span>J+1</span>
+            <span class="followup" data-role="fu-2"><span class="dot"></span>J+3</span>
+            <span class="followup" data-role="fu-3"><span class="dot"></span>J+7</span>
+          </div>
+        </li>
+      </ol>
+    </div>
 
-      <div class="timeline">
-        <div class="timeline__rail"></div>
-        <div class="timeline__mover" data-role="mover-cold"></div>
-        <ol class="timeline__rows" data-role="rows-cold">
-          <li class="row" data-stage="0" data-desc="Un prospect remplit un formulaire, écrit en DM ou appelle. Le lead arrive dans le système — comme n'importe quel autre jour.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><path d="M2 21c0-4 3-6 7-6"/><path d="M18 8v6M15 11h6"/></svg>
-              </span>
-              <span class="row__label">Lead entrant</span>
-            </div>
-            <p class="row__sub">Formulaire, DM ou appel manqué</p>
-          </li>
-          <li class="row" data-stage="1" data-desc="Personne ne répond dans l'heure. Le lead attend, doute, et commence déjà à regarder ailleurs.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              </span>
-              <span class="row__label">Aucune réponse</span>
-              <span class="row__pill">en attente…</span>
-            </div>
-            <p class="row__sub">Personne ne rappelle dans l'heure</p>
-          </li>
-          <li class="row" data-stage="2" data-desc="Après plusieurs heures — parfois plusieurs jours — le prospect a déjà pris rendez-vous... chez un concurrent plus rapide.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h11M12 5l7 7-7 7"/></svg>
-              </span>
-              <span class="row__label">Relance ailleurs</span>
-              <span class="row__pill">chez un concurrent</span>
-            </div>
-            <p class="row__sub">Le prospect se tourne vers un autre</p>
-          </li>
-          <li class="row" data-stage="3" data-desc="Le lead est froid. Aucun rendez-vous n'est réservé. Le budget publicitaire dépensé pour l'obtenir est perdu.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>
-              </span>
-              <span class="row__label">Froid — RDV perdu</span>
-            </div>
-            <p class="row__sub">Le lead n'ouvrira plus vos messages</p>
-          </li>
-        </ol>
-      </div>
+    <div class="panel__result" data-role="result">
+      <span class="panel__result-badge">RÉSERVÉ</span>
+      <span class="panel__result-text"><b>1 rendez-vous qualifié</b> — directement dans le calendrier, sans intervention humaine.</span>
+    </div>
 
-      <div class="panel__result" data-role="result-cold">
-        <span class="panel__result-badge">PERDU</span>
-        <span class="panel__result-text"><b>0 rendez-vous</b> — le lead ne répondra plus.</span>
-      </div>
+    <p class="panel__info" data-role="info">Cliquez sur une étape pour voir le détail.</p>
 
-      <p class="panel__info" data-role="info-cold">Cliquez sur une étape pour voir le détail.</p>
-    </section>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi__val">&lt; 30 s</div><div class="kpi__label">Temps de réponse</div></div>
+      <div class="kpi"><div class="kpi__val">24/7</div><div class="kpi__label">Disponibilité</div></div>
+      <div class="kpi"><div class="kpi__val">100 %</div><div class="kpi__label">Leads contactés</div></div>
+    </div>
+  </section>
 
-    <!-- SEQUENCE 2 — WARM -->
-    <section class="panel panel--warm" aria-label="Séquence 2 — avec l'agent IA">
-      <header class="panel__head">
-        <span class="panel__id">02</span>
-        <div>
-          <p class="panel__eyebrow">Automatisé 24/7</p>
-          <h2 class="panel__title">Avec l'Agent IA</h2>
-        </div>
-        <div class="panel__clock" data-role="clock-warm"><small>Temps écoulé</small>0 s</div>
-      </header>
-
-      <div class="timeline">
-        <div class="timeline__rail"></div>
-        <div class="timeline__mover" data-role="mover-warm"></div>
-        <ol class="timeline__rows" data-role="rows-warm">
-          <li class="row" data-stage="0" data-desc="Le même prospect contacte votre entreprise, exactement au même moment que dans la séquence 1.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><path d="M2 21c0-4 3-6 7-6"/><path d="M18 8v6M15 11h6"/></svg>
-              </span>
-              <span class="row__label">Lead entrant</span>
-            </div>
-            <p class="row__sub">Même formulaire, même instant</p>
-          </li>
-          <li class="row" data-stage="1" data-desc="L'Agent IA répond en moins de 30 secondes, par SMS ou Instagram, avec un ton naturel et humain.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
-              </span>
-              <span class="row__label">Réponse IA instantanée</span>
-              <span class="row__pill">&lt; 30 s</span>
-            </div>
-            <p class="row__sub">SMS ou Instagram, ton naturel</p>
-          </li>
-          <li class="row" data-stage="2" data-desc="L'Agent IA pose les bonnes questions pour qualifier le besoin, le budget et la disponibilité — comme le ferait un bon commercial.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v11H8l-4 4V4z"/><circle cx="9" cy="9.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12.5" cy="9.5" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="9.5" r=".6" fill="currentColor" stroke="none"/></svg>
-              </span>
-              <span class="row__label">Qualification automatique</span>
-            </div>
-            <p class="row__sub">Besoin, budget, disponibilité</p>
-          </li>
-          <li class="row" data-stage="3" data-desc="Le rendez-vous est réservé directement dans votre calendrier — sans qu'aucune personne de votre équipe n'intervienne.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m8.5 15 2 2 4.5-4.5"/></svg>
-              </span>
-              <span class="row__label">RDV réservé au calendrier</span>
-            </div>
-            <p class="row__sub">Confirmé, sans intervention humaine</p>
-          </li>
-          <li class="row" data-stage="4" data-desc="Des rappels et relances automatiques réduisent les no-shows et réengagent les indécis — sans que vous ayez à y penser.">
-            <div class="row__top">
-              <span class="row__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>
-              </span>
-              <span class="row__label">Suivi automatique</span>
-            </div>
-            <p class="row__sub">Rappels &amp; relances programmés</p>
-            <div class="followups" data-role="followups">
-              <span class="followup" data-role="fu-1"><span class="dot"></span>J+1</span>
-              <span class="followup" data-role="fu-2"><span class="dot"></span>J+3</span>
-              <span class="followup" data-role="fu-3"><span class="dot"></span>J+7</span>
-            </div>
-          </li>
-        </ol>
+  <section class="demo">
+    <div>
+      <span class="demo__eyebrow">Démo en direct</span>
+      <h2>Écrivez à Alex, votre Agent IA</h2>
+      <p>Alex répond pour de vrai, en temps réel — écrivez-lui ce qu'un client dirait et voyez-le qualifier, gérer les objections et proposer un rendez-vous, sans script figé.</p>
+      <a class="btn btn--accent" href="https://cook-4.vercel.app/share/rep/b11a60284e2f7a511b40c1748e4da61f" target="_blank" rel="noopener noreferrer">▶ Texter Alex maintenant</a>
+      <div class="demo__link">cook-4.vercel.app/share/rep/b11a60284e2f7a511b40c1748e4da61f</div>
+    </div>
+    <div class="phone">
+      <div class="phone__head">
+        <span class="phone__avatar">A</span>
+        <span class="phone__name">Alex</span>
+        <span class="phone__tag">Agent IA · Aperçu</span>
       </div>
-
-      <div class="panel__result" data-role="result-warm">
-        <span class="panel__result-badge">RÉSERVÉ</span>
-        <span class="panel__result-text"><b>1 rendez-vous qualifié</b> — directement dans le calendrier.</span>
-      </div>
-
-      <p class="panel__info" data-role="info-warm">Cliquez sur une étape pour voir le détail.</p>
-    </section>
-
-  </div>
-
-  <div class="stats-head">
-    <h2>Le même budget publicitaire. Deux résultats.</h2>
-    <p>Illustration du principe — pas une mesure exacte.</p>
-  </div>
-
-  <section class="stats">
-    <article class="stat">
-      <h3>Temps de réponse</h3>
-      <div class="stat-row">
-        <span class="stat-row__label">Aujourd'hui</span>
-        <span class="meter"><i class="on-cold"></i><i></i><i></i><i></i><i></i></span>
-        <span class="stat-row__val">Heures</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-row__label">Agent IA</span>
-        <span class="meter"><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i></span>
-        <span class="stat-row__val">&lt; 30 s</span>
-      </div>
-    </article>
-    <article class="stat">
-      <h3>Leads contactés</h3>
-      <div class="stat-row">
-        <span class="stat-row__label">Aujourd'hui</span>
-        <span class="meter"><i class="on-cold"></i><i class="on-cold"></i><i></i><i></i><i></i></span>
-        <span class="stat-row__val">Partiel</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-row__label">Agent IA</span>
-        <span class="meter"><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i></span>
-        <span class="stat-row__val">100 %</span>
-      </div>
-    </article>
-    <article class="stat">
-      <h3>Disponibilité</h3>
-      <div class="stat-row">
-        <span class="stat-row__label">Aujourd'hui</span>
-        <span class="meter"><i class="on-cold"></i><i class="on-cold"></i><i></i><i></i><i></i></span>
-        <span class="stat-row__val">Bureau</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-row__label">Agent IA</span>
-        <span class="meter"><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i></span>
-        <span class="stat-row__val">24/7</span>
-      </div>
-    </article>
-    <article class="stat">
-      <h3>Réservation du RDV</h3>
-      <div class="stat-row">
-        <span class="stat-row__label">Aujourd'hui</span>
-        <span class="meter"><i class="on-cold"></i><i></i><i></i><i></i><i></i></span>
-        <span class="stat-row__val">Manuelle</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-row__label">Agent IA</span>
-        <span class="meter"><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i><i class="on-warm"></i></span>
-        <span class="stat-row__val">Auto.</span>
-      </div>
-    </article>
+      <div class="bubble bubble--in">Bonjour, je suis intéressé, vous avez des disponibilités ?</div>
+      <div class="bubble bubble--out">Bonjour ! Avec plaisir. Vous cherchez plutôt en semaine ou le week-end ?</div>
+      <div class="bubble bubble--in">En semaine, après 18h idéalement.</div>
+      <div class="bubble bubble--out">Parfait, j'ai jeudi 18h30 de disponible — je vous le réserve ?</div>
+      <div class="phone__input">Écrire comme un client…</div>
+    </div>
   </section>
 
   <footer class="cta">
@@ -457,16 +341,11 @@
   var resetBtn = document.querySelector('[data-role="reset"]');
   var statusEl = document.querySelector('[data-role="status"]');
 
-  var coldRows = Array.prototype.slice.call(document.querySelectorAll('[data-role="rows-cold"] .row'));
-  var warmRows = Array.prototype.slice.call(document.querySelectorAll('[data-role="rows-warm"] .row'));
-  var coldMover = document.querySelector('[data-role="mover-cold"]');
-  var warmMover = document.querySelector('[data-role="mover-warm"]');
-  var coldClock = document.querySelector('[data-role="clock-cold"]');
-  var warmClock = document.querySelector('[data-role="clock-warm"]');
-  var coldResult = document.querySelector('[data-role="result-cold"]');
-  var warmResult = document.querySelector('[data-role="result-warm"]');
-  var coldInfo = document.querySelector('[data-role="info-cold"]');
-  var warmInfo = document.querySelector('[data-role="info-warm"]');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('[data-role="rows"] .row'));
+  var mover = document.querySelector('[data-role="mover"]');
+  var clock = document.querySelector('[data-role="clock"]');
+  var result = document.querySelector('[data-role="result"]');
+  var info = document.querySelector('[data-role="info"]');
   var followups = ['fu-1','fu-2','fu-3'].map(function(r){ return document.querySelector('[data-role="'+r+'"]'); });
 
   var timers = [];
@@ -479,14 +358,14 @@
 
   function at(ms, fn){ timers.push(setTimeout(fn, reduced ? 0 : ms)); }
 
-  function moveTo(mover, rows, idx){
+  function moveTo(idx){
     var row = rows[idx];
     var top = row.offsetTop + row.offsetHeight/2 - 8;
     mover.style.top = top + 'px';
     mover.classList.add('is-live');
   }
 
-  function activate(rows, idx){
+  function activate(idx){
     rows.forEach(function(r, i){
       r.classList.toggle('is-active', i === idx);
       r.classList.toggle('is-done', i < idx);
@@ -507,13 +386,7 @@
     rafs.push(requestAnimationFrame(step));
   }
 
-  function fmtCold(min){
-    min = Math.round(min);
-    if(min < 60) return min + ' min';
-    var h = Math.floor(min/60), m = min % 60;
-    return h + ' h ' + (m < 10 ? '0'+m : m) + ' min';
-  }
-  function fmtWarm(sec){
+  function fmt(sec){
     sec = Math.round(sec);
     var m = Math.floor(sec/60), s = sec % 60;
     return m + ':' + (s < 10 ? '0'+s : s);
@@ -521,18 +394,13 @@
 
   function resetState(){
     clearAll();
-    [coldRows, warmRows].forEach(function(rows){
-      rows.forEach(function(r){ r.classList.remove('is-active','is-done'); });
-    });
-    coldMover.classList.remove('is-live'); warmMover.classList.remove('is-live');
-    coldMover.style.top = '2px'; warmMover.style.top = '2px';
-    coldClock.innerHTML = '<small>Temps écoulé</small>0 min';
-    warmClock.innerHTML = '<small>Temps écoulé</small>0 s';
-    coldResult.classList.remove('is-shown');
-    warmResult.classList.remove('is-shown');
+    rows.forEach(function(r){ r.classList.remove('is-active','is-done'); });
+    mover.classList.remove('is-live');
+    mover.style.top = '2px';
+    clock.innerHTML = '<small>Temps écoulé</small>0 s';
+    result.classList.remove('is-shown');
     followups.forEach(function(f){ f.classList.remove('is-sent'); });
-    coldInfo.textContent = 'Cliquez sur une étape pour voir le détail.';
-    warmInfo.textContent = 'Cliquez sur une étape pour voir le détail.';
+    info.textContent = 'Cliquez sur une étape pour voir le détail.';
   }
 
   function run(){
@@ -541,41 +409,27 @@
     statusEl.textContent = 'En cours…';
     resetBtn.style.display = 'none';
 
-    // ---- COLD sequence ----
-    at(50, function(){ activate(coldRows, 0); moveTo(coldMover, coldRows, 0); });
-    at(700, function(){
-      activate(coldRows, 1); moveTo(coldMover, coldRows, 1);
-      tween(0, 2880, reduced ? 0 : 3600, function(v){ coldClock.innerHTML = '<small>Temps écoulé</small>' + fmtCold(v); });
-    });
-    at(4600, function(){ activate(coldRows, 2); moveTo(coldMover, coldRows, 2); });
-    at(5600, function(){
-      activate(coldRows, 3); moveTo(coldMover, coldRows, 3);
-      coldClock.innerHTML = '<small>Temps écoulé</small>48 h';
-    });
-    at(6100, function(){ coldResult.classList.add('is-shown'); });
-
-    // ---- WARM sequence ----
-    at(50, function(){ activate(warmRows, 0); moveTo(warmMover, warmRows, 0); });
+    at(50, function(){ activate(0); moveTo(0); });
     at(650, function(){
-      activate(warmRows, 1); moveTo(warmMover, warmRows, 1);
-      tween(0, 28, reduced ? 0 : 500, function(v){ warmClock.innerHTML = '<small>Temps écoulé</small>' + fmtWarm(v); });
+      activate(1); moveTo(1);
+      tween(0, 28, reduced ? 0 : 500, function(v){ clock.innerHTML = '<small>Temps écoulé</small>' + fmt(v); });
     });
     at(1700, function(){
-      activate(warmRows, 2); moveTo(warmMover, warmRows, 2);
-      tween(28, 96, reduced ? 0 : 900, function(v){ warmClock.innerHTML = '<small>Temps écoulé</small>' + fmtWarm(v); });
+      activate(2); moveTo(2);
+      tween(28, 96, reduced ? 0 : 900, function(v){ clock.innerHTML = '<small>Temps écoulé</small>' + fmt(v); });
     });
     at(2900, function(){
-      activate(warmRows, 3); moveTo(warmMover, warmRows, 3);
-      tween(96, 192, reduced ? 0 : 700, function(v){ warmClock.innerHTML = '<small>Temps écoulé</small>' + fmtWarm(v); });
+      activate(3); moveTo(3);
+      tween(96, 192, reduced ? 0 : 700, function(v){ clock.innerHTML = '<small>Temps écoulé</small>' + fmt(v); });
     });
-    at(3700, function(){ warmResult.classList.add('is-shown'); });
-    at(4000, function(){ activate(warmRows, 4); moveTo(warmMover, warmRows, 4); });
+    at(3700, function(){ result.classList.add('is-shown'); });
+    at(4000, function(){ activate(4); moveTo(4); });
     at(4500, function(){ followups[0].classList.add('is-sent'); });
     at(5100, function(){ followups[1].classList.add('is-sent'); });
     at(5700, function(){ followups[2].classList.add('is-sent'); });
 
-    at(6400, function(){
-      statusEl.textContent = 'Comparaison terminée';
+    at(6300, function(){
+      statusEl.textContent = 'Animation terminée';
       playBtn.disabled = false;
       playBtn.textContent = '▶ Relancer';
       resetBtn.style.display = 'inline-flex';
@@ -586,23 +440,18 @@
   resetBtn.addEventListener('click', function(){
     resetState();
     statusEl.textContent = 'Prêt à démarrer';
-    playBtn.textContent = '▶ Lancer la comparaison';
+    playBtn.textContent = '▶ Lancer l\'animation';
     resetBtn.style.display = 'none';
   });
 
-  function wireInfo(rows, infoEl){
-    rows.forEach(function(row){
-      row.addEventListener('click', function(){
-        infoEl.textContent = row.getAttribute('data-desc');
-      });
+  rows.forEach(function(row){
+    row.addEventListener('click', function(){
+      info.textContent = row.getAttribute('data-desc');
     });
-  }
-  wireInfo(coldRows, coldInfo);
-  wireInfo(warmRows, warmInfo);
+  });
 
   window.addEventListener('resize', function(){
-    coldRows.forEach(function(r,i){ if(r.classList.contains('is-active')) moveTo(coldMover, coldRows, i); });
-    warmRows.forEach(function(r,i){ if(r.classList.contains('is-active')) moveTo(warmMover, warmRows, i); });
+    rows.forEach(function(r,i){ if(r.classList.contains('is-active')) moveTo(i); });
   });
 })();
 </script>
